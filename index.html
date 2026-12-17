@@ -50,7 +50,7 @@
   .wrap{ max-width:920px; margin:0 auto; padding:0 22px; }
 
   /* ---------- Hero ---------- */
-  .hero{ text-align:center; padding:44px 0 4px; }
+  .hero{ text-align:center; padding:44px 22px 4px; }
   .hero-logo{
     display:block;
     width:min(400px, 84vw);
@@ -271,12 +271,30 @@
     .contact{ padding:38px 20px 34px; }
     .emblem{ margin-top:44px; gap:16px; }
     .ixn{ width:120px; }
-    .hero .emblem{ margin-top:34px; padding:0 22px; }
+    .hero .emblem{ margin-top:34px; }
   }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
     .mail-btn{ transition:none; }
   }
+  /* ---------- Testers note: small, in the corner, never covers the page ---------- */
+  .note{
+    position:fixed; right:20px; bottom:20px; z-index:10; width:300px; max-width:calc(100vw - 32px);
+    padding:16px 18px; background:#121F3F; border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  .note[hidden]{ display:none; }
+  .note strong{ display:block; padding-right:40px; color:var(--pale); }
+  .note p{ margin:4px 0 12px; color:var(--body); font-size:.95rem; line-height:1.5; }
+  .note-x{
+    position:absolute; top:4px; right:4px; width:44px; height:44px; border:0; background:none;
+    color:var(--pale); font-size:26px; line-height:1; cursor:pointer;
+  }
+  .note-row{ display:flex; align-items:center; gap:18px; }
+  .note-row a, .note-row button{ font:inherit; font-size:.95rem; min-height:44px; display:inline-flex; align-items:center; }
+  .note-row button{ border:0; background:none; padding:0; color:var(--body); text-decoration:underline; cursor:pointer; }
+  @media (max-width:560px){ .note{ left:16px; right:16px; bottom:16px; width:auto; } }
+  @media print{ .note{ display:none; } }
 </style>
 </head>
 <body>
@@ -413,6 +431,12 @@
       </div>
     </section>
 
+    <section class="ring contact" id="testers" aria-labelledby="testers-heading">
+      <h2 id="testers-heading">Help test on Android</h2>
+      <p>Before Let Us Attend can be released on Google Play, at least 12 people need to try it for 14 days in a row. If you have an Android phone and would like to help, write to us. We will send you the details when testing begins.</p>
+      <a class="mail-btn" href="mailto:admin@antiochpath.com?subject=Let%20Us%20Attend%3A%20Android%20tester">Volunteer to test</a>
+    </section>
+
     <div class="emblem">
       <span class="ixn" role="img" aria-label="IC XC NIKA cross in gold — Jesus Christ conquers"></span>
     </div>
@@ -440,5 +464,26 @@
     </div>
   </footer>
 
+  <aside class="note" id="note" aria-labelledby="note-title" hidden>
+    <button class="note-x" type="button" data-close aria-label="Close">&times;</button>
+    <strong id="note-title">Have an Android phone?</strong>
+    <p>We are looking for people to help test Let Us Attend.</p>
+    <div class="note-row">
+      <a href="#testers" data-close>Tell me more</a>
+      <button type="button" data-close>No thanks</button>
+    </div>
+  </aside>
+  <script>
+    // Shows the testers note once. Closing it any way (×, No thanks, the link, or Esc) keeps it closed in this browser.
+    (function () {
+      var note = document.getElementById('note'), key = 'testers-note-closed';
+      function closed() { try { return localStorage.getItem(key) === '1'; } catch (e) { return false; } }
+      function close() { note.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) {} }
+      if (closed()) return;
+      note.hidden = false;
+      note.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', close); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !note.hidden) close(); });
+    })();
+  </script>
 </body>
 </html>
